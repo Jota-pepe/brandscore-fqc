@@ -1,0 +1,1769 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BrandScore Pro - FQC Autoevaluación de Branding</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            /* Paleta FQC */
+            --fqc-violeta: #522984;
+            --fqc-fucsia: #E7004C;
+            --fqc-naranja: #F18D1B;
+            --fqc-cian: #46C0ED;
+            --fqc-azul: #011E41;
+            --fqc-azul-oscuro: #000B17;
+            --fqc-violeta-claro: #F9F9FF;
+            
+            /* Gradientes FQC */
+            --gradient-principal: linear-gradient(135deg, #522984 0%, #E20D53 50%, #F18D1B 100%);
+            --gradient-secundario: linear-gradient(135deg, #F18D1B 0%, #E20D53 100%);
+            
+            /* Neutros */
+            --neutral-50: #f9fafb;
+            --neutral-100: #f3f4f6;
+            --neutral-200: #e5e7eb;
+            --neutral-300: #d1d5db;
+            --neutral-700: #374151;
+            --neutral-900: #111827;
+        }
+        
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #f9f9ff 0%, #f3f4f6 100%);
+            color: var(--neutral-900);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* HEADER */
+        header {
+            background: var(--gradient-principal);
+            color: white;
+            padding: 60px 0 80px 0;
+            margin-bottom: 50px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(82, 41, 132, 0.3);
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 600px;
+            height: 600px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: -5%;
+            width: 400px;
+            height: 400px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite reverse;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(20px); }
+        }
+        
+        header .content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        h1 {
+            font-family: 'Geist', sans-serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -1px;
+        }
+        
+        .subtitle {
+            font-size: 1.25rem;
+            opacity: 0.95;
+            font-weight: 400;
+            letter-spacing: 0.5px;
+        }
+        
+        /* NAVIGATION */
+        .nav-tabs {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            perspective: 1000px;
+        }
+        
+        .nav-tabs button {
+            padding: 14px 28px;
+            border: none;
+            background: white;
+            color: var(--fqc-violeta);
+            cursor: pointer;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+            border: 2px solid transparent;
+            position: relative;
+        }
+        
+        .nav-tabs button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(82, 41, 132, 0.2);
+            border-color: var(--fqc-violeta);
+        }
+        
+        .nav-tabs button.active {
+            background: var(--gradient-secundario);
+            color: white;
+            box-shadow: 0 12px 32px rgba(231, 0, 76, 0.3);
+        }
+        
+        /* SECTIONS */
+        .section {
+            display: none;
+            animation: fadeInUp 0.5s ease;
+        }
+        
+        .section.active {
+            display: block;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .form-container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            border-top: 4px solid var(--gradient-secundario);
+        }
+        
+        .category {
+            margin-bottom: 45px;
+            padding-bottom: 45px;
+            border-bottom: 2px solid var(--neutral-100);
+        }
+        
+        .category:last-child {
+            border-bottom: none;
+        }
+        
+        .category-title {
+            font-family: 'Geist', sans-serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--fqc-violeta), var(--fqc-fucsia));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+        
+        .category-title span {
+            font-size: 2rem;
+        }
+        
+        .category-description {
+            color: var(--neutral-700);
+            margin-bottom: 24px;
+            font-size: 1rem;
+            font-weight: 400;
+        }
+        
+        .question-group {
+            margin-bottom: 32px;
+            background: linear-gradient(135deg, var(--fqc-violeta-claro) 0%, rgba(70, 192, 237, 0.08) 100%);
+            padding: 24px;
+            border-radius: 12px;
+            border-left: 4px solid var(--fqc-naranja);
+            transition: all 0.3s ease;
+        }
+        
+        .question-group:hover {
+            box-shadow: 0 8px 24px rgba(82, 41, 132, 0.1);
+            transform: translateX(4px);
+        }
+        
+        .question-label {
+            font-weight: 600;
+            color: var(--neutral-900);
+            margin-bottom: 14px;
+            display: block;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+        
+        .scale-wrapper {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 10px;
+        }
+        
+        .scale-radio {
+            display: none;
+        }
+        
+        .scale-label {
+            cursor: pointer;
+            text-align: center;
+            padding: 12px;
+            background: white;
+            border: 2px solid var(--neutral-200);
+            border-radius: 8px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+            position: relative;
+        }
+        
+        .scale-label:hover {
+            border-color: var(--fqc-naranja);
+            background: linear-gradient(135deg, rgba(241, 141, 27, 0.05), transparent);
+            transform: scale(1.05);
+        }
+        
+        .scale-radio:checked + .scale-label {
+            background: var(--gradient-secundario);
+            color: white;
+            border-color: var(--fqc-fucsia);
+            box-shadow: 0 8px 16px rgba(231, 0, 76, 0.2);
+        }
+        
+        .scale-values {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+            font-size: 0.75rem;
+            color: var(--neutral-700);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* TOGGLE BUTTONS */
+        .toggle-section {
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+        
+        .toggle-section label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            padding: 10px 16px;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            background: white;
+            border: 2px solid var(--neutral-200);
+        }
+        
+        .toggle-section label:hover {
+            border-color: var(--fqc-naranja);
+            background: rgba(241, 141, 27, 0.05);
+        }
+        
+        .toggle-section input[type="radio"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--fqc-naranja);
+        }
+        
+        .toggle-section input[type="radio"]:checked + span {
+            color: var(--fqc-fucsia);
+            font-weight: 700;
+        }
+        
+        /* CONDITIONAL SECTIONS */
+        .conditional-section {
+            margin-top: 24px;
+            padding: 24px;
+            background: linear-gradient(135deg, rgba(70, 192, 237, 0.1) 0%, rgba(241, 141, 27, 0.05) 100%);
+            border-radius: 12px;
+            border-left: 4px solid var(--fqc-cian);
+            animation: slideDown 0.3s ease;
+        }
+        
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                max-height: 0;
+            }
+            to {
+                opacity: 1;
+                max-height: 1000px;
+            }
+        }
+        
+        /* METRICS */
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+        
+        .metric-card {
+            background: white;
+            border: 2px solid var(--neutral-200);
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 4px solid var(--fqc-naranja);
+        }
+        
+        .metric-card:hover {
+            border-color: var(--fqc-naranja);
+            box-shadow: 0 8px 24px rgba(241, 141, 27, 0.15);
+            transform: translateY(-4px);
+        }
+        
+        .metric-card input {
+            width: 100%;
+        }
+        
+        .metric-label {
+            font-weight: 600;
+            color: var(--neutral-900);
+            margin-bottom: 12px;
+            display: block;
+            font-size: 0.95rem;
+        }
+        
+        .metric-input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid var(--neutral-200);
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .metric-input:focus {
+            outline: none;
+            border-color: var(--fqc-naranja);
+            background: white;
+            box-shadow: 0 0 0 3px rgba(241, 141, 27, 0.1);
+        }
+        
+        .metric-helper {
+            font-size: 0.8rem;
+            color: var(--neutral-700);
+            margin-top: 8px;
+            font-style: italic;
+        }
+        
+        /* BUTTONS */
+        .button-group {
+            display: flex;
+            gap: 16px;
+            margin-top: 45px;
+            flex-wrap: wrap;
+        }
+        
+        button.btn {
+            padding: 14px 32px;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Geist', sans-serif;
+        }
+        
+        .btn-primary {
+            background: var(--gradient-principal);
+            color: white;
+            box-shadow: 0 8px 20px rgba(82, 41, 132, 0.25);
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(82, 41, 132, 0.35);
+        }
+        
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: var(--fqc-violeta);
+            border: 2px solid var(--neutral-200);
+        }
+        
+        .btn-secondary:hover {
+            border-color: var(--fqc-naranja);
+            background: rgba(241, 141, 27, 0.05);
+            box-shadow: 0 4px 12px rgba(241, 141, 27, 0.15);
+        }
+        
+        .btn-accent {
+            background: var(--gradient-secundario);
+            color: white;
+            box-shadow: 0 8px 20px rgba(231, 0, 76, 0.25);
+        }
+        
+        .btn-accent:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(231, 0, 76, 0.35);
+        }
+        
+        /* MESSAGE */
+        .message {
+            padding: 16px 20px;
+            border-radius: 10px;
+            margin-bottom: 24px;
+            display: none;
+            border-left: 4px solid;
+            animation: slideDown 0.3s ease;
+        }
+        
+        .message.success {
+            background: #d1fae5;
+            color: #065f46;
+            display: block;
+            border-color: #10b981;
+        }
+        
+        .message.error {
+            background: #fee2e2;
+            color: #7c2d12;
+            display: block;
+            border-color: #ef4444;
+        }
+        
+        /* DASHBOARD */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid var(--gradient-secundario);
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(82, 41, 132, 0.12);
+        }
+        
+        .card-title {
+            font-size: 0.85rem;
+            color: var(--neutral-700);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .card-value {
+            font-family: 'Geist', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: var(--gradient-principal);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 12px;
+        }
+        
+        .card-subtitle {
+            font-size: 0.85rem;
+            color: var(--neutral-700);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--neutral-200);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 16px;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-secundario);
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        /* CHARTS */
+        .charts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(420px, 1fr));
+            gap: 28px;
+            margin-bottom: 40px;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 14px;
+            padding: 28px;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+            border-top: 4px solid var(--fqc-cian);
+        }
+        
+        .chart-title {
+            font-family: 'Geist', sans-serif;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--fqc-violeta);
+            margin-bottom: 20px;
+        }
+        
+        /* RESULTS TABLE */
+        .results-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.08);
+        }
+        
+        .results-table thead {
+            background: var(--gradient-principal);
+            color: white;
+        }
+        
+        .results-table th {
+            padding: 18px;
+            text-align: left;
+            font-weight: 700;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .results-table td {
+            padding: 16px 18px;
+            border-top: 1px solid var(--neutral-200);
+        }
+        
+        .results-table tbody tr:hover {
+            background: linear-gradient(135deg, var(--fqc-violeta-claro) 0%, rgba(70, 192, 237, 0.05) 100%);
+        }
+        
+        .score-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+        }
+        
+        .score-excellent {
+            background: linear-gradient(135deg, #d1fae5, #a7f3d0);
+            color: #065f46;
+        }
+        
+        .score-good {
+            background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+            color: #0c3a7a;
+        }
+        
+        .score-fair {
+            background: linear-gradient(135deg, #fef3c7, #fde68a);
+            color: #78350f;
+        }
+        
+        .score-poor {
+            background: linear-gradient(135deg, #fee2e2, #fecaca);
+            color: #7c2d12;
+        }
+        
+        /* VOICEOVER BUTTON */
+        .voiceover-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 12px;
+            background: rgba(70, 192, 237, 0.2);
+            border: 1px solid var(--fqc-cian);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            color: var(--fqc-cian);
+            font-weight: 600;
+            transition: all 0.2s ease;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+        
+        .voiceover-btn:hover {
+            background: rgba(70, 192, 237, 0.3);
+            border-color: var(--fqc-azul);
+        }
+        
+        .voiceover-btn.playing {
+            background: var(--fqc-cian);
+            color: white;
+            animation: pulse 1s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+            h1 { font-size: 2.2rem; }
+            .scale-wrapper { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+            .scale-label { padding: 8px 4px; font-size: 0.65rem; }
+            .charts-grid { grid-template-columns: 1fr; }
+            .dashboard-grid { grid-template-columns: 1fr; }
+            .metrics-grid { grid-template-columns: 1fr; }
+            .button-group { flex-direction: column; }
+            button.btn { width: 100%; justify-content: center; }
+            .form-container { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="content">
+            <h1>🎯 BrandScore Pro
+                <button class="voiceover-btn" onclick="speakText('BrandScore Pro - Autoevaluación Inteligente de Comunicación y Branding', 'es-AR')" title="Escuchar">🔊</button>
+            </h1>
+            <p class="subtitle">Autoevaluación Inteligente de Comunicación y Branding</p>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="tab-btn active" data-tab="form">📋 Formulario</button>
+            <button class="tab-btn" data-tab="metrics">📊 Presencia Digital</button>
+            <button class="tab-btn" data-tab="dashboard">📈 Dashboard</button>
+            <button class="tab-btn" data-tab="results">📉 Resultados</button>
+        </div>
+
+        <div id="message" class="message"></div>
+
+        <!-- FORMULARIO -->
+        <div id="form" class="section active">
+            <div class="form-container">
+                <form id="evaluationForm">
+                    <!-- IDENTIDAD DE MARCA -->
+                    <div class="category">
+                        <h2 class="category-title"><span>🎨</span> Identidad de Marca</h2>
+                        <p class="category-description">Evaluación de los elementos visuales y de identidad de tu marca</p>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Qué tan clara es tu identidad visual (logo, colores, tipografía)?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q1_1" name="identity_visual" value="1" class="scale-radio"><label for="q1_1" class="scale-label">1</label>
+                                <input type="radio" id="q1_2" name="identity_visual" value="2" class="scale-radio"><label for="q1_2" class="scale-label">2</label>
+                                <input type="radio" id="q1_3" name="identity_visual" value="3" class="scale-radio"><label for="q1_3" class="scale-label">3</label>
+                                <input type="radio" id="q1_4" name="identity_visual" value="4" class="scale-radio"><label for="q1_4" class="scale-label">4</label>
+                                <input type="radio" id="q1_5" name="identity_visual" value="5" class="scale-radio"><label for="q1_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>Nada clara</span> <span>Muy clara</span></div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Qué tan consistente es tu identidad visual en todos los canales?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q2_1" name="identity_consistency" value="1" class="scale-radio"><label for="q2_1" class="scale-label">1</label>
+                                <input type="radio" id="q2_2" name="identity_consistency" value="2" class="scale-radio"><label for="q2_2" class="scale-label">2</label>
+                                <input type="radio" id="q2_3" name="identity_consistency" value="3" class="scale-radio"><label for="q2_3" class="scale-label">3</label>
+                                <input type="radio" id="q2_4" name="identity_consistency" value="4" class="scale-radio"><label for="q2_4" class="scale-label">4</label>
+                                <input type="radio" id="q2_5" name="identity_consistency" value="5" class="scale-radio"><label for="q2_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>Nada consistente</span> <span>Muy consistente</span></div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Cuánto te diferencias visualmente de la competencia?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q3_1" name="identity_diff" value="1" class="scale-radio"><label for="q3_1" class="scale-label">1</label>
+                                <input type="radio" id="q3_2" name="identity_diff" value="2" class="scale-radio"><label for="q3_2" class="scale-label">2</label>
+                                <input type="radio" id="q3_3" name="identity_diff" value="3" class="scale-radio"><label for="q3_3" class="scale-label">3</label>
+                                <input type="radio" id="q3_4" name="identity_diff" value="4" class="scale-radio"><label for="q3_4" class="scale-label">4</label>
+                                <input type="radio" id="q3_5" name="identity_diff" value="5" class="scale-radio"><label for="q3_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>Nada diferente</span> <span>Muy diferente</span></div>
+                        </div>
+                    </div>
+
+                    <!-- POSICIONAMIENTO -->
+                    <div class="category">
+                        <h2 class="category-title"><span>🎯</span> Posicionamiento</h2>
+                        <p class="category-description">Claridad en tu propuesta de valor y diferenciación</p>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Qué tan clara es tu propuesta de valor?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q4_1" name="positioning_value" value="1" class="scale-radio"><label for="q4_1" class="scale-label">1</label>
+                                <input type="radio" id="q4_2" name="positioning_value" value="2" class="scale-radio"><label for="q4_2" class="scale-label">2</label>
+                                <input type="radio" id="q4_3" name="positioning_value" value="3" class="scale-radio"><label for="q4_3" class="scale-label">3</label>
+                                <input type="radio" id="q4_4" name="positioning_value" value="4" class="scale-radio"><label for="q4_4" class="scale-label">4</label>
+                                <input type="radio" id="q4_5" name="positioning_value" value="5" class="scale-radio"><label for="q4_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>Nada clara</span> <span>Muy clara</span></div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Cuánto conocimiento tienen tus clientes objetivo sobre tu marca?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q5_1" name="positioning_awareness" value="1" class="scale-radio"><label for="q5_1" class="scale-label">1</label>
+                                <input type="radio" id="q5_2" name="positioning_awareness" value="2" class="scale-radio"><label for="q5_2" class="scale-label">2</label>
+                                <input type="radio" id="q5_3" name="positioning_awareness" value="3" class="scale-radio"><label for="q5_3" class="scale-label">3</label>
+                                <input type="radio" id="q5_4" name="positioning_awareness" value="4" class="scale-radio"><label for="q5_4" class="scale-label">4</label>
+                                <input type="radio" id="q5_5" name="positioning_awareness" value="5" class="scale-radio"><label for="q5_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>Muy bajo</span> <span>Muy alto</span></div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Qué tan bien tu marca se diferencia de los competidores?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q6_1" name="positioning_diff" value="1" class="scale-radio"><label for="q6_1" class="scale-label">1</label>
+                                <input type="radio" id="q6_2" name="positioning_diff" value="2" class="scale-radio"><label for="q6_2" class="scale-label">2</label>
+                                <input type="radio" id="q6_3" name="positioning_diff" value="3" class="scale-radio"><label for="q6_3" class="scale-label">3</label>
+                                <input type="radio" id="q6_4" name="positioning_diff" value="4" class="scale-radio"><label for="q6_4" class="scale-label">4</label>
+                                <input type="radio" id="q6_5" name="positioning_diff" value="5" class="scale-radio"><label for="q6_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>Nada diferente</span> <span>Muy diferente</span></div>
+                        </div>
+                    </div>
+
+                    <!-- COMUNICACIÓN -->
+                    <div class="category">
+                        <h2 class="category-title"><span>💬</span> Comunicación</h2>
+                        <p class="category-description">Calidad y consistencia de tu mensaje</p>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Tienes un tono de voz definido y consistente?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q7_1" name="comms_tone" value="1" class="scale-radio"><label for="q7_1" class="scale-label">1</label>
+                                <input type="radio" id="q7_2" name="comms_tone" value="2" class="scale-radio"><label for="q7_2" class="scale-label">2</label>
+                                <input type="radio" id="q7_3" name="comms_tone" value="3" class="scale-radio"><label for="q7_3" class="scale-label">3</label>
+                                <input type="radio" id="q7_4" name="comms_tone" value="4" class="scale-radio"><label for="q7_4" class="scale-label">4</label>
+                                <input type="radio" id="q7_5" name="comms_tone" value="5" class="scale-radio"><label for="q7_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>No definido</span> <span>Muy definido</span></div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Qué tan coherente es tu mensaje en todos los canales?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q8_1" name="comms_coherence" value="1" class="scale-radio"><label for="q8_1" class="scale-label">1</label>
+                                <input type="radio" id="q8_2" name="comms_coherence" value="2" class="scale-radio"><label for="q8_2" class="scale-label">2</label>
+                                <input type="radio" id="q8_3" name="comms_coherence" value="3" class="scale-radio"><label for="q8_3" class="scale-label">3</label>
+                                <input type="radio" id="q8_4" name="comms_coherence" value="4" class="scale-radio"><label for="q8_4" class="scale-label">4</label>
+                                <input type="radio" id="q8_5" name="comms_coherence" value="5" class="scale-radio"><label for="q8_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>Nada coherente</span> <span>Muy coherente</span></div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Cuán efectiva es tu comunicación para generar engagement?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q9_1" name="comms_engagement" value="1" class="scale-radio"><label for="q9_1" class="scale-label">1</label>
+                                <input type="radio" id="q9_2" name="comms_engagement" value="2" class="scale-radio"><label for="q9_2" class="scale-label">2</label>
+                                <input type="radio" id="q9_3" name="comms_engagement" value="3" class="scale-radio"><label for="q9_3" class="scale-label">3</label>
+                                <input type="radio" id="q9_4" name="comms_engagement" value="4" class="scale-radio"><label for="q9_4" class="scale-label">4</label>
+                                <input type="radio" id="q9_5" name="comms_engagement" value="5" class="scale-radio"><label for="q9_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>Nada efectiva</span> <span>Muy efectiva</span></div>
+                        </div>
+                    </div>
+
+                    <!-- PRESENCIA DIGITAL -->
+                    <div class="category">
+                        <h2 class="category-title"><span>🌐</span> Presencia Digital</h2>
+                        <p class="category-description">Evaluación de canales en línea y presencia web</p>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Cuál es la calidad de tu sitio web?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q10_1" name="digital_website" value="1" class="scale-radio"><label for="q10_1" class="scale-label">1</label>
+                                <input type="radio" id="q10_2" name="digital_website" value="2" class="scale-radio"><label for="q10_2" class="scale-label">2</label>
+                                <input type="radio" id="q10_3" name="digital_website" value="3" class="scale-radio"><label for="q10_3" class="scale-label">3</label>
+                                <input type="radio" id="q10_4" name="digital_website" value="4" class="scale-radio"><label for="q10_4" class="scale-label">4</label>
+                                <input type="radio" id="q10_5" name="digital_website" value="5" class="scale-radio"><label for="q10_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>Muy pobre</span> <span>Excelente</span></div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Qué tan activo eres en redes sociales?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q11_1" name="digital_social" value="1" class="scale-radio"><label for="q11_1" class="scale-label">1</label>
+                                <input type="radio" id="q11_2" name="digital_social" value="2" class="scale-radio"><label for="q11_2" class="scale-label">2</label>
+                                <input type="radio" id="q11_3" name="digital_social" value="3" class="scale-radio"><label for="q11_3" class="scale-label">3</label>
+                                <input type="radio" id="q11_4" name="digital_social" value="4" class="scale-radio"><label for="q11_4" class="scale-label">4</label>
+                                <input type="radio" id="q11_5" name="digital_social" value="5" class="scale-radio"><label for="q11_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>Nada activo</span> <span>Muy activo</span></div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Cuál es el nivel de satisfacción con tu SEO/visibilidad online?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q12_1" name="digital_seo" value="1" class="scale-radio"><label for="q12_1" class="scale-label">1</label>
+                                <input type="radio" id="q12_2" name="digital_seo" value="2" class="scale-radio"><label for="q12_2" class="scale-label">2</label>
+                                <input type="radio" id="q12_3" name="digital_seo" value="3" class="scale-radio"><label for="q12_3" class="scale-label">3</label>
+                                <input type="radio" id="q12_4" name="digital_seo" value="4" class="scale-radio"><label for="q12_4" class="scale-label">4</label>
+                                <input type="radio" id="q12_5" name="digital_seo" value="5" class="scale-radio"><label for="q12_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>Muy bajo</span> <span>Muy alto</span></div>
+                        </div>
+                    </div>
+
+                    <!-- ESTRATEGIA -->
+                    <div class="category">
+                        <h2 class="category-title"><span>📊</span> Estrategia</h2>
+                        <p class="category-description">Planificación y ejecución estratégica</p>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Tienes una estrategia de marca definida y documentada?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q13_1" name="strategy_plan" value="1" class="scale-radio"><label for="q13_1" class="scale-label">1</label>
+                                <input type="radio" id="q13_2" name="strategy_plan" value="2" class="scale-radio"><label for="q13_2" class="scale-label">2</label>
+                                <input type="radio" id="q13_3" name="strategy_plan" value="3" class="scale-radio"><label for="q13_3" class="scale-label">3</label>
+                                <input type="radio" id="q13_4" name="strategy_plan" value="4" class="scale-radio"><label for="q13_4" class="scale-label">4</label>
+                                <input type="radio" id="q13_5" name="strategy_plan" value="5" class="scale-radio"><label for="q13_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>No existe</span> <span>Bien definida</span></div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Mides y monitoreas tus resultados de branding?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q14_1" name="strategy_metrics" value="1" class="scale-radio"><label for="q14_1" class="scale-label">1</label>
+                                <input type="radio" id="q14_2" name="strategy_metrics" value="2" class="scale-radio"><label for="q14_2" class="scale-label">2</label>
+                                <input type="radio" id="q14_3" name="strategy_metrics" value="3" class="scale-radio"><label for="q14_3" class="scale-label">3</label>
+                                <input type="radio" id="q14_4" name="strategy_metrics" value="4" class="scale-radio"><label for="q14_4" class="scale-label">4</label>
+                                <input type="radio" id="q14_5" name="strategy_metrics" value="5" class="scale-radio"><label for="q14_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>No mido</span> <span>Mido activamente</span></div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question-label">¿Qué tan consistentes son tus acciones con tu estrategia?</label>
+                            <div class="scale-wrapper">
+                                <input type="radio" id="q15_1" name="strategy_execution" value="1" class="scale-radio"><label for="q15_1" class="scale-label">1</label>
+                                <input type="radio" id="q15_2" name="strategy_execution" value="2" class="scale-radio"><label for="q15_2" class="scale-label">2</label>
+                                <input type="radio" id="q15_3" name="strategy_execution" value="3" class="scale-radio"><label for="q15_3" class="scale-label">3</label>
+                                <input type="radio" id="q15_4" name="strategy_execution" value="4" class="scale-radio"><label for="q15_4" class="scale-label">4</label>
+                                <input type="radio" id="q15_5" name="strategy_execution" value="5" class="scale-radio"><label for="q15_5" class="scale-label">5</label>
+                            </div>
+                            <div class="scale-values"><span>Nada consistente</span> <span>Muy consistente</span></div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="submit" class="btn btn-primary">✓ Siguiente: Presencia Digital →</button>
+                        <button type="reset" class="btn btn-secondary">↺ Limpiar Formulario</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- PRESENCIA DIGITAL -->
+        <div id="metrics" class="section">
+            <div class="form-container">
+                <h2 style="font-family: 'Geist', sans-serif; color: var(--fqc-violeta); margin-bottom: 12px; font-size: 2rem;">📊 Presencia Digital y Métricas</h2>
+                <p style="color: var(--neutral-700); margin-bottom: 32px; font-size: 1rem;">Cuéntanos sobre tu presencia en diferentes canales. Estos datos enriquecerán tu evaluación (opcional).</p>
+
+                <form id="metricsForm">
+                    <!-- PRESENCIA PÚBLICA -->
+                    <div class="category">
+                        <h3 class="category-title"><span>🏪</span> Presencia en Vía Pública</h3>
+                        <div class="question-group">
+                            <label class="question-label">¿Tenés presencia en vía pública? (Local físico, cartel, publicidad, etc.)</label>
+                            <div class="toggle-section">
+                                <label><input type="radio" name="public_presence" value="yes" style="cursor: pointer;"> <span>Sí</span></label>
+                                <label><input type="radio" name="public_presence" value="no" style="cursor: pointer;"> <span>No</span></label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- SITIO WEB -->
+                    <div class="category">
+                        <h3 class="category-title"><span>🌐</span> Sitio Web</h3>
+                        <div class="question-group">
+                            <label class="question-label">¿Tenés sitio web?</label>
+                            <div class="toggle-section">
+                                <label><input type="radio" name="has_website" value="yes" onchange="toggleWebsite(true)" style="cursor: pointer;"> <span>Sí</span></label>
+                                <label><input type="radio" name="has_website" value="no" onchange="toggleWebsite(false)" style="cursor: pointer;"> <span>No</span></label>
+                            </div>
+                        </div>
+                        <div id="websiteMetrics" style="display: none;" class="conditional-section">
+                            <p style="color: var(--neutral-700); margin-bottom: 18px; font-weight: 600;">Completa estos datos sobre tu sitio web:</p>
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <label class="metric-label">Visitas Mensuales</label>
+                                    <input type="number" name="web_visits" class="metric-input" placeholder="Ej: 15000" min="0">
+                                    <div class="metric-helper">Tráfico mensual aproximado</div>
+                                </div>
+                                <div class="metric-card">
+                                    <label class="metric-label">Tasa de Conversión (%)</label>
+                                    <input type="number" name="conversion_rate" class="metric-input" placeholder="Ej: 2.5" min="0" step="0.1">
+                                    <div class="metric-helper">Visitantes que se convierten</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- GOOGLE MAPS -->
+                    <div class="category">
+                        <h3 class="category-title"><span>📍</span> Google Maps</h3>
+                        <div class="question-group">
+                            <label class="question-label">¿Estás en Google Maps?</label>
+                            <div class="toggle-section">
+                                <label><input type="radio" name="google_maps" value="yes" onchange="toggleGoogleMaps(true)" style="cursor: pointer;"> <span>Sí</span></label>
+                                <label><input type="radio" name="google_maps" value="no" onchange="toggleGoogleMaps(false)" style="cursor: pointer;"> <span>No</span></label>
+                            </div>
+                        </div>
+                        <div id="googleMapsMetrics" style="display: none;" class="conditional-section">
+                            <p style="color: var(--neutral-700); margin-bottom: 18px; font-weight: 600;">Completa estos datos de Google Maps:</p>
+                            <div class="metrics-grid">
+                                <div class="metric-card">
+                                    <label class="metric-label">Cantidad de Reseñas</label>
+                                    <input type="number" name="google_reviews" class="metric-input" placeholder="Ej: 42" min="0">
+                                    <div class="metric-helper">Total de reseñas</div>
+                                </div>
+                                <div class="metric-card">
+                                    <label class="metric-label">Calificación Promedio (1-5)</label>
+                                    <input type="number" name="google_rating" class="metric-input" placeholder="Ej: 4.7" min="1" max="5" step="0.1">
+                                    <div class="metric-helper">Promedio de estrellas</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- REDES SOCIALES -->
+                    <div class="category">
+                        <h3 class="category-title"><span>📱</span> Redes Sociales</h3>
+                        <div class="question-group">
+                            <label class="question-label">¿Tenés presencia en redes sociales?</label>
+                            <div class="toggle-section">
+                                <label><input type="radio" name="has_social" value="yes" onchange="toggleSocial(true)" style="cursor: pointer;"> <span>Sí</span></label>
+                                <label><input type="radio" name="has_social" value="no" onchange="toggleSocial(false)" style="cursor: pointer;"> <span>No</span></label>
+                            </div>
+                        </div>
+                        <div id="socialMetrics" style="display: none;" class="conditional-section">
+                            <p style="color: var(--neutral-700); margin-bottom: 18px; font-weight: 600;">Elegí la red que represente tu marca:</p>
+                            <div class="question-group" style="border-left: 4px solid var(--fqc-cian);">
+                                <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-top: 10px;">
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><input type="radio" name="main_social" value="instagram" style="cursor: pointer;"> 📸 Instagram</label>
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><input type="radio" name="main_social" value="linkedin" style="cursor: pointer;"> 💼 LinkedIn</label>
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><input type="radio" name="main_social" value="tiktok" style="cursor: pointer;"> 🎵 TikTok</label>
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><input type="radio" name="main_social" value="facebook" style="cursor: pointer;"> 👥 Facebook</label>
+                                    <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;"><input type="radio" name="main_social" value="other" style="cursor: pointer;"> 🔗 Otra</label>
+                                </div>
+                            </div>
+                            <div class="metrics-grid" style="margin-top: 20px;">
+                                <div class="metric-card">
+                                    <label class="metric-label">Seguidores</label>
+                                    <input type="number" name="social_followers" class="metric-input" placeholder="Ej: 5000" min="0">
+                                    <div class="metric-helper">Total de seguidores</div>
+                                </div>
+                                <div class="metric-card">
+                                    <label class="metric-label">Engagement Rate (%)</label>
+                                    <input type="number" name="social_engagement" class="metric-input" placeholder="Ej: 3.5" min="0" step="0.1">
+                                    <div class="metric-helper">Promedio de interacciones</div>
+                                </div>
+                                <div class="metric-card">
+                                    <label class="metric-label">Post con Mayor Engagement</label>
+                                    <input type="number" name="social_top_post" class="metric-input" placeholder="Ej: 250" min="0">
+                                    <div class="metric-helper">Interacciones máximas</div>
+                                </div>
+                                <div class="metric-card">
+                                    <label class="metric-label">Guardado/Compartido (Promedio)</label>
+                                    <input type="number" name="social_saves" class="metric-input" placeholder="Ej: 45" min="0">
+                                    <div class="metric-helper">Promedio por post</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="button-group">
+                        <button type="button" class="btn btn-secondary" onclick="switchTab('form')">← Volver</button>
+                        <button type="submit" class="btn btn-primary">✓ Ver Dashboard →</button>
+                        <button type="button" class="btn btn-secondary" onclick="skipMetrics()">⊘ Saltear</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- DASHBOARD -->
+        <div id="dashboard" class="section">
+            <div class="dashboard-grid">
+                <div class="card">
+                    <div class="card-title">Puntuación General</div>
+                    <div class="card-value" id="totalScore">-</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="totalProgress" style="width: 0%"></div>
+                    </div>
+                    <div class="card-subtitle" id="totalStatus">Completa el formulario</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Categoría Más Fuerte</div>
+                    <div class="card-value" id="bestCategory" style="font-size: 2rem;">-</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="bestProgress" style="width: 0%; background: var(--fqc-cian);"></div>
+                    </div>
+                    <div class="card-subtitle" id="bestScore">-</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">Área a Mejorar</div>
+                    <div class="card-value" id="worstCategory" style="font-size: 2rem;">-</div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="worstProgress" style="width: 0%; background: var(--fqc-naranja);"></div>
+                    </div>
+                    <div class="card-subtitle" id="worstScore">-</div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-title">Puntuación por Categoría</div>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-title">Visión 360°</div>
+                    <canvas id="radarChart"></canvas>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-container">
+                    <div class="chart-title">Engagement por Red Social</div>
+                    <canvas id="engagementChart"></canvas>
+                </div>
+
+                <div class="chart-container">
+                    <div class="chart-title">Seguidores por Plataforma</div>
+                    <canvas id="followersChart"></canvas>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">Evolución de Evaluaciones</div>
+                <canvas id="evolutionChart"></canvas>
+            </div>
+
+            <div class="button-group">
+                <button class="btn btn-accent" onclick="exportToPDF()">📥 Descargar Reporte PDF</button>
+                <button class="btn btn-secondary" onclick="exportToCSV()">📊 Exportar a CSV</button>
+                <button class="btn btn-secondary" onclick="switchTab('results')">Ver Resultados →</button>
+            </div>
+        </div>
+
+        <!-- RESULTADOS -->
+        <div id="results" class="section">
+            <div class="form-container">
+                <h2 style="font-family: 'Geist', sans-serif; color: var(--fqc-violeta); margin-bottom: 28px; font-size: 1.8rem;">📊 Tabla Detallada de Resultados</h2>
+                <table class="results-table">
+                    <thead>
+                        <tr>
+                            <th>Categoría</th>
+                            <th>Puntuación</th>
+                            <th>Estado</th>
+                            <th>Porcentaje</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsTableBody">
+                        <tr>
+                            <td colspan="4" style="text-align: center; color: var(--neutral-700); padding: 40px;">Completa el formulario para ver resultados</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div id="recommendationsContainer" style="display: none;">
+                    <div style="margin-top: 28px; padding: 24px; background: linear-gradient(135deg, rgba(82, 41, 132, 0.08), rgba(70, 192, 237, 0.08)); border-radius: 12px; border-left: 4px solid var(--fqc-cian);">
+                        <div style="font-weight: 700; color: var(--fqc-violeta); margin-bottom: 14px; font-size: 1.1rem;">💡 Recomendaciones Personalizadas</div>
+                        <ul id="recommendationsList" style="list-style: none;">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- RECURSOS Y CONOCIMIENTO -->
+                <div style="margin-top: 40px; padding: 32px; background: linear-gradient(135deg, rgba(231, 0, 76, 0.08), rgba(241, 141, 27, 0.08)); border-radius: 14px; border-top: 4px solid var(--gradient-secundario);">
+                    <div style="font-family: 'Geist', sans-serif; font-weight: 700; color: var(--fqc-violeta); margin-bottom: 24px; font-size: 1.3rem; display: flex; align-items: center; gap: 10px;">
+                        📚 Profundiza tu Conocimiento
+                    </div>
+                    <p style="color: var(--neutral-700); margin-bottom: 24px; font-size: 0.95rem;">Accede a recursos valiosos y escucha las historias de emprendedores que ya han pasado por este camino:</p>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px;">
+                        <!-- Recurso 1: Guía Práctica -->
+                        <a href="https://franquiciasquecrecen.com/guia-practica-para-emprendedores/" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+                            <div style="background: white; border-radius: 12px; padding: 24px; border: 2px solid var(--neutral-200); transition: all 0.3s ease; cursor: pointer; height: 100%; display: flex; flex-direction: column; justify-content: space-between;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 32px rgba(231, 0, 76, 0.2)'; this.style.borderColor='var(--fqc-fucsia)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'; this.style.borderColor='var(--neutral-200)';">
+                                <div>
+                                    <div style="font-size: 2rem; margin-bottom: 12px;">📖</div>
+                                    <h3 style="font-family: 'Geist', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--fqc-violeta); margin-bottom: 10px;">Guía Práctica para Emprendedores</h3>
+                                    <p style="color: var(--neutral-700); font-size: 0.9rem; line-height: 1.5;">Descubre las mejores prácticas y estrategias clave para potenciar tu marca y negocio. Contenido profesional basado en experiencias reales.</p>
+                                </div>
+                                <div style="margin-top: 16px; padding-top: 16px; border-top: 2px solid var(--neutral-100); display: flex; align-items: center; gap: 8px; color: var(--fqc-fucsia); font-weight: 600;">
+                                    Ir a la guía <span>→</span>
+                                </div>
+                            </div>
+                        </a>
+
+                        <!-- Recurso 2: Podcast Spotify -->
+                        <a href="https://open.spotify.com/show/2PjhxCtkPuwzFK0sOe4lxQ?si=c28f2085f44c49ab" target="_blank" rel="noopener noreferrer" style="text-decoration: none;">
+                            <div style="background: white; border-radius: 12px; padding: 24px; border: 2px solid var(--neutral-200); transition: all 0.3s ease; cursor: pointer; height: 100%; display: flex; flex-direction: column; justify-content: space-between;" onmouseover="this.style.transform='translateY(-4px)'; this.style.boxShadow='0 12px 32px rgba(241, 141, 27, 0.2)'; this.style.borderColor='var(--fqc-naranja)';" onmouseout="this.style.transform='translateY(0)'; this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)'; this.style.borderColor='var(--neutral-200)';">
+                                <div>
+                                    <div style="font-size: 2rem; margin-bottom: 12px;">🎙️</div>
+                                    <h3 style="font-family: 'Geist', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--fqc-violeta); margin-bottom: 10px;">Podcast: Historias de Éxito</h3>
+                                    <p style="color: var(--neutral-700); font-size: 0.9rem; line-height: 1.5;">Escucha las experiencias reales de franquiciados y emprendedores que ya han transformado sus marcas. Inspiración y aprendizaje en cada episodio.</p>
+                                </div>
+                                <div style="margin-top: 16px; padding-top: 16px; border-top: 2px solid var(--neutral-100); display: flex; align-items: center; gap: 8px; color: var(--fqc-naranja); font-weight: 600;">
+                                    Escuchar en Spotify <span>→</span>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div style="margin-top: 24px; padding: 18px; background: rgba(70, 192, 237, 0.1); border-radius: 10px; border-left: 4px solid var(--fqc-cian); display: flex; gap: 12px; align-items: flex-start;">
+                        <span style="font-size: 1.3rem; flex-shrink: 0;">💡</span>
+                        <div>
+                            <div style="font-weight: 600; color: var(--fqc-azul); margin-bottom: 4px;">Pro Tip:</div>
+                            <p style="color: var(--neutral-700); font-size: 0.85rem;">Estos recursos complementan tu autoevaluación. Combina los resultados con el conocimiento de quienes ya han pasado por este camino para acelerar tu crecimiento.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const categories = {
+            identity: { name: 'Identidad de Marca', fields: ['identity_visual', 'identity_consistency', 'identity_diff'], icon: '🎨' },
+            positioning: { name: 'Posicionamiento', fields: ['positioning_value', 'positioning_awareness', 'positioning_diff'], icon: '🎯' },
+            communications: { name: 'Comunicación', fields: ['comms_tone', 'comms_coherence', 'comms_engagement'], icon: '💬' },
+            digital: { name: 'Presencia Digital', fields: ['digital_website', 'digital_social', 'digital_seo'], icon: '🌐' },
+            strategy: { name: 'Estrategia', fields: ['strategy_plan', 'strategy_metrics', 'strategy_execution'], icon: '📊' }
+        };
+
+        let evaluationHistory = [];
+        let currentMetrics = {};
+        let chartInstances = {};
+        let currentSpeechSynthesis = null;
+
+        // FUNCIÓN TEXT-TO-SPEECH
+        function speakText(text, lang = 'es-AR') {
+            // Detener cualquier speech en progreso
+            if (currentSpeechSynthesis) {
+                window.speechSynthesis.cancel();
+            }
+
+            if (!window.speechSynthesis) {
+                alert('Tu navegador no soporta síntesis de voz. Por favor actualiza tu navegador.');
+                return;
+            }
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.lang = lang;
+            utterance.rate = 0.95;
+            utterance.pitch = 1;
+            utterance.volume = 1;
+
+            utterance.onstart = function() {
+                console.log('Iniciando síntesis de voz');
+            };
+
+            utterance.onend = function() {
+                console.log('Síntesis de voz completada');
+                currentSpeechSynthesis = null;
+            };
+
+            utterance.onerror = function(event) {
+                console.error('Error en síntesis de voz:', event);
+            };
+
+            currentSpeechSynthesis = utterance;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            loadHistory();
+            setupEventListeners();
+        });
+
+        function setupEventListeners() {
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    switchTab(this.dataset.tab);
+                });
+            });
+
+            document.getElementById('evaluationForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                switchTab('metrics');
+            });
+
+            document.getElementById('metricsForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                collectMetrics();
+                calculateResults();
+            });
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            
+            document.getElementById(tabName).classList.add('active');
+            document.querySelector(`[data-tab="${tabName}"]`)?.classList.add('active');
+
+            if (tabName === 'dashboard' && evaluationHistory.length > 0) {
+                setTimeout(() => {
+                    updateCharts();
+                }, 100);
+            }
+        }
+
+        function toggleWebsite(show) {
+            document.getElementById('websiteMetrics').style.display = show ? 'block' : 'none';
+        }
+
+        function toggleGoogleMaps(show) {
+            document.getElementById('googleMapsMetrics').style.display = show ? 'block' : 'none';
+        }
+
+        function toggleSocial(show) {
+            document.getElementById('socialMetrics').style.display = show ? 'block' : 'none';
+        }
+
+        function skipMetrics() {
+            calculateResults();
+        }
+
+        function collectMetrics() {
+            const formData = new FormData(document.getElementById('metricsForm'));
+            currentMetrics = {
+                publicPresence: formData.get('public_presence'),
+                website: {
+                    has: formData.get('has_website'),
+                    visits: parseInt(formData.get('web_visits')) || 0,
+                    conversion: parseFloat(formData.get('conversion_rate')) || 0
+                },
+                googleMaps: {
+                    has: formData.get('google_maps'),
+                    reviews: parseInt(formData.get('google_reviews')) || 0,
+                    rating: parseFloat(formData.get('google_rating')) || 0
+                },
+                social: {
+                    has: formData.get('has_social'),
+                    network: formData.get('main_social'),
+                    followers: parseInt(formData.get('social_followers')) || 0,
+                    engagement: parseFloat(formData.get('social_engagement')) || 0,
+                    topPost: parseInt(formData.get('social_top_post')) || 0,
+                    saves: parseInt(formData.get('social_saves')) || 0
+                }
+            };
+
+            localStorage.setItem('brandScoreMetrics', JSON.stringify(currentMetrics));
+        }
+
+        function calculateResults() {
+            const formData = new FormData(document.getElementById('evaluationForm'));
+            const results = {};
+            const timestamp = new Date().toISOString();
+
+            let totalScore = 0;
+            let totalQuestions = 0;
+
+            Object.keys(categories).forEach(catKey => {
+                const cat = categories[catKey];
+                let categoryScore = 0;
+                const categoryCount = cat.fields.length;
+
+                cat.fields.forEach(field => {
+                    const value = parseInt(formData.get(field)) || 0;
+                    if (value > 0) {
+                        categoryScore += value;
+                        totalQuestions++;
+                    }
+                });
+
+                const avgScore = categoryCount > 0 ? categoryScore / categoryCount : 0;
+                results[catKey] = {
+                    name: cat.name,
+                    icon: cat.icon,
+                    score: avgScore,
+                    percentage: (avgScore / 5) * 100
+                };
+
+                totalScore += categoryScore;
+            });
+
+            if (totalQuestions === 0) {
+                showMessage('Por favor completa todas las preguntas', 'error');
+                return;
+            }
+
+            const finalScore = (totalScore / totalQuestions);
+            const finalPercentage = (finalScore / 5) * 100;
+
+            const evaluation = {
+                timestamp,
+                totalScore: finalScore,
+                totalPercentage: finalPercentage,
+                results,
+                metrics: currentMetrics
+            };
+
+            evaluationHistory.push(evaluation);
+            saveHistory();
+            displayResults(evaluation);
+            switchTab('dashboard');
+
+            showMessage('✓ Evaluación completada exitosamente', 'success');
+        }
+
+        function displayResults(evaluation) {
+            document.getElementById('totalScore').textContent = evaluation.totalScore.toFixed(1);
+            document.getElementById('totalProgress').style.width = evaluation.totalPercentage + '%';
+            
+            const status = getScoreStatus(evaluation.totalScore);
+            document.getElementById('totalStatus').textContent = status.text;
+            document.getElementById('totalStatus').style.color = status.color;
+
+            let bestCat = null, worstCat = null;
+            let bestScore = 0, worstScore = 5;
+
+            Object.keys(evaluation.results).forEach(key => {
+                const result = evaluation.results[key];
+                if (result.score > bestScore) {
+                    bestScore = result.score;
+                    bestCat = result;
+                }
+                if (result.score < worstScore) {
+                    worstScore = result.score;
+                    worstCat = result;
+                }
+            });
+
+            if (bestCat) {
+                document.getElementById('bestCategory').textContent = bestCat.icon;
+                document.getElementById('bestProgress').style.width = bestCat.percentage + '%';
+                document.getElementById('bestScore').textContent = bestCat.name + ' - ' + bestCat.score.toFixed(1);
+            }
+
+            if (worstCat) {
+                document.getElementById('worstCategory').textContent = worstCat.icon;
+                document.getElementById('worstProgress').style.width = worstCat.percentage + '%';
+                document.getElementById('worstScore').textContent = worstCat.name + ' - ' + worstCat.score.toFixed(1);
+            }
+
+            updateResultsTable(evaluation);
+            updateRecommendations(evaluation);
+        }
+
+        function updateResultsTable(evaluation) {
+            const tbody = document.getElementById('resultsTableBody');
+            tbody.innerHTML = '';
+
+            Object.keys(evaluation.results).forEach(key => {
+                const result = evaluation.results[key];
+                const scoreClass = getScoreClass(result.score);
+                
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td><strong>${result.icon} ${result.name}</strong></td>
+                    <td>${result.score.toFixed(2)}/5</td>
+                    <td><span class="score-badge ${scoreClass}">${getScoreLevelText(result.score)}</span></td>
+                    <td>${result.percentage.toFixed(0)}%</td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function updateRecommendations(evaluation) {
+            const recommendations = [];
+
+            Object.keys(evaluation.results).forEach(key => {
+                const result = evaluation.results[key];
+                if (result.score < 3) {
+                    if (key === 'identity') {
+                        recommendations.push('Revisa y estandariza tu identidad visual (logo, colores, tipografía)');
+                    } else if (key === 'positioning') {
+                        recommendations.push('Define claramente tu propuesta de valor única');
+                    } else if (key === 'communications') {
+                        recommendations.push('Desarrolla un tono de voz consistente para tu marca');
+                    } else if (key === 'digital') {
+                        recommendations.push('Mejora la experiencia de tu sitio web y presencia en redes');
+                    } else if (key === 'strategy') {
+                        recommendations.push('Documenta una estrategia de marca clara con objetivos medibles');
+                    }
+                }
+            });
+
+            if (evaluation.totalScore < 2.5) {
+                recommendations.unshift('Considera trabajar con un especialista en branding');
+            }
+
+            if (recommendations.length > 0) {
+                document.getElementById('recommendationsContainer').style.display = 'block';
+                const list = document.getElementById('recommendationsList');
+                list.innerHTML = '';
+                recommendations.forEach(rec => {
+                    const li = document.createElement('li');
+                    li.style.color = 'var(--neutral-900)';
+                    li.style.marginBottom = '8px';
+                    li.style.paddingLeft = '24px';
+                    li.style.position = 'relative';
+                    li.innerHTML = rec;
+                    li.style.setProperty('--before-content', '→');
+                    list.appendChild(li);
+                });
+            }
+        }
+
+        function updateCharts() {
+            if (evaluationHistory.length === 0) return;
+
+            updateCategoryChart();
+            updateRadarChart();
+            updateEngagementChart();
+            updateFollowersChart();
+            updateEvolutionChart();
+        }
+
+        function updateCategoryChart() {
+            const latestEval = evaluationHistory[evaluationHistory.length - 1];
+            const ctx = document.getElementById('categoryChart');
+            if (!ctx) return;
+
+            const labels = Object.keys(latestEval.results).map(k => latestEval.results[k].name);
+            const data = Object.keys(latestEval.results).map(k => latestEval.results[k].score);
+
+            if (chartInstances.category) chartInstances.category.destroy();
+
+            chartInstances.category = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Puntuación',
+                        data: data,
+                        backgroundColor: ['#522984', '#E7004C', '#F18D1B', '#46C0ED', '#011E41'],
+                        borderRadius: 8,
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, max: 5, ticks: { font: { family: "'Geist', sans-serif" } } }
+                    }
+                }
+            });
+        }
+
+        function updateRadarChart() {
+            const latestEval = evaluationHistory[evaluationHistory.length - 1];
+            const ctx = document.getElementById('radarChart');
+            if (!ctx) return;
+
+            const labels = Object.keys(latestEval.results).map(k => latestEval.results[k].icon + ' ' + latestEval.results[k].name);
+            const data = Object.keys(latestEval.results).map(k => latestEval.results[k].score);
+
+            if (chartInstances.radar) chartInstances.radar.destroy();
+
+            chartInstances.radar = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Puntuación',
+                        data: data,
+                        borderColor: '#522984',
+                        backgroundColor: 'rgba(82, 41, 132, 0.15)',
+                        pointBackgroundColor: '#E7004C',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: { legend: { display: false } },
+                    scales: { r: { beginAtZero: true, max: 5 } }
+                }
+            });
+        }
+
+        function updateEngagementChart() {
+            const latestEval = evaluationHistory[evaluationHistory.length - 1];
+            const ctx = document.getElementById('engagementChart');
+            if (!ctx || !latestEval.metrics.social.has) return;
+
+            const network = latestEval.metrics.social.network;
+            const engagement = latestEval.metrics.social.engagement;
+
+            if (network && engagement > 0) {
+                if (chartInstances.engagement) chartInstances.engagement.destroy();
+
+                chartInstances.engagement = new Chart(ctx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: [network.toUpperCase(), 'Potencial'],
+                        datasets: [{
+                            data: [engagement, 100 - engagement],
+                            backgroundColor: ['#E7004C', '#e5e7eb'],
+                            borderColor: 'white',
+                            borderWidth: 2
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        plugins: {
+                            legend: { position: 'bottom' }
+                        }
+                    }
+                });
+            } else {
+                ctx.style.display = 'none';
+            }
+        }
+
+        function updateFollowersChart() {
+            const latestEval = evaluationHistory[evaluationHistory.length - 1];
+            const ctx = document.getElementById('followersChart');
+            if (!ctx || !latestEval.metrics.social.has) return;
+
+            const network = latestEval.metrics.social.network;
+            const followers = latestEval.metrics.social.followers;
+
+            if (network && followers > 0) {
+                if (chartInstances.followers) chartInstances.followers.destroy();
+
+                chartInstances.followers = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: [network.toUpperCase()],
+                        datasets: [{
+                            label: 'Seguidores',
+                            data: [followers],
+                            backgroundColor: ['#F18D1B'],
+                            borderRadius: 8,
+                            borderWidth: 0
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: true,
+                        indexAxis: 'y',
+                        plugins: { legend: { display: false } }
+                    }
+                });
+            } else {
+                ctx.style.display = 'none';
+            }
+        }
+
+        function updateEvolutionChart() {
+            const ctx = document.getElementById('evolutionChart');
+            if (!ctx) return;
+
+            const labels = evaluationHistory.map((e, i) => {
+                const date = new Date(e.timestamp);
+                return date.toLocaleDateString('es-AR', { month: 'short', day: 'numeric' });
+            });
+            
+            const data = evaluationHistory.map(e => e.totalScore);
+
+            if (chartInstances.evolution) chartInstances.evolution.destroy();
+
+            chartInstances.evolution = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Puntuación General',
+                        data: data,
+                        borderColor: '#522984',
+                        backgroundColor: 'rgba(82, 41, 132, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#E7004C',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 6,
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: { legend: { display: false } },
+                    scales: { y: { beginAtZero: true, max: 5 } }
+                }
+            });
+        }
+
+        function getScoreStatus(score) {
+            if (score >= 4.5) return { text: 'Excelente 🌟', color: '#10b981' };
+            if (score >= 3.5) return { text: 'Bueno ✓', color: '#46C0ED' };
+            if (score >= 2.5) return { text: 'Regular ⚠️', color: '#F18D1B' };
+            return { text: 'Necesita mejora 📈', color: '#E7004C' };
+        }
+
+        function getScoreClass(score) {
+            if (score >= 4) return 'score-excellent';
+            if (score >= 3) return 'score-good';
+            if (score >= 2) return 'score-fair';
+            return 'score-poor';
+        }
+
+        function getScoreLevelText(score) {
+            if (score >= 4.5) return 'Excelente';
+            if (score >= 3.5) return 'Bueno';
+            if (score >= 2.5) return 'Regular';
+            return 'Bajo';
+        }
+
+        function showMessage(text, type) {
+            const msgDiv = document.getElementById('message');
+            msgDiv.textContent = text;
+            msgDiv.className = 'message ' + type;
+            setTimeout(() => { msgDiv.className = 'message'; }, 5000);
+        }
+
+        function saveHistory() {
+            localStorage.setItem('brandScoreHistory', JSON.stringify(evaluationHistory));
+        }
+
+        function loadHistory() {
+            const saved = localStorage.getItem('brandScoreHistory');
+            if (saved) {
+                try {
+                    evaluationHistory = JSON.parse(saved);
+                } catch (e) {
+                    evaluationHistory = [];
+                }
+            }
+
+            const savedMetrics = localStorage.getItem('brandScoreMetrics');
+            if (savedMetrics) {
+                try {
+                    currentMetrics = JSON.parse(savedMetrics);
+                } catch (e) {
+                    currentMetrics = {};
+                }
+            }
+        }
+
+        function exportToPDF() {
+            if (evaluationHistory.length === 0) {
+                showMessage('No hay evaluaciones para exportar', 'error');
+                return;
+            }
+
+            const element = document.querySelector('.container');
+            const opt = {
+                margin: 10,
+                filename: 'BrandScore-Reporte-FQC.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { orientation: 'portrait', unit: 'mm', format: 'a4' }
+            };
+
+            html2pdf().set(opt).from(element).save();
+            showMessage('✓ PDF descargado exitosamente', 'success');
+        }
+
+        function exportToCSV() {
+            if (evaluationHistory.length === 0) {
+                showMessage('No hay evaluaciones para exportar', 'error');
+                return;
+            }
+
+            const latestEval = evaluationHistory[evaluationHistory.length - 1];
+            let csv = 'Categoría,Puntuación,Porcentaje\n';
+
+            Object.keys(latestEval.results).forEach(key => {
+                const result = latestEval.results[key];
+                csv += `${result.name},${result.score.toFixed(2)},${result.percentage.toFixed(0)}%\n`;
+            });
+
+            csv += `\nPuntuación General,${latestEval.totalScore.toFixed(2)},${latestEval.totalPercentage.toFixed(0)}%\n`;
+
+            const blob = new Blob([csv], { type: 'text/csv' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'BrandScore-Resultados.csv';
+            a.click();
+
+            showMessage('✓ CSV descargado exitosamente', 'success');
+        }
+    </script>
+</body>
+</html>
